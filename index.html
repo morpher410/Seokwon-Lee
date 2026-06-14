@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seokwon Lee</title>
+  <meta name="description" content="Seokwon Lee — Senior League Operations at Riot Games" />
+  <style>
+    :root{
+      --ink:#1c2530; --muted:#6b7480; --accent:#1a3a5c; --accent-2:#2f6f9e; --accent-soft:#e8eef4;
+      --line:#e4e8ee; --bg:#ffffff; --page:#e9edf3; --maxw:760px;
+      --shadow:0 1px 2px rgba(20,40,70,.05),0 12px 32px rgba(20,40,70,.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"Georgia","Times New Roman",serif;counter-reset:sec;
+      color:var(--ink);background:var(--page);line-height:1.65;-webkit-font-smoothing:antialiased}
+    /* small UI labels stay sans-serif (matches the resume version's Arial accents) */
+    .nav-links,.eyebrow,.tl-date,.tag,.scroll-cue,.btn,footer{
+      font-family:Arial,Helvetica,sans-serif}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+      border-top:3px solid var(--accent);box-shadow:0 2px 12px rgba(20,40,70,.05)}
+    .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+      display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:700;letter-spacing:.5px;color:var(--accent)}
+    .nav-links{display:flex;gap:20px;font-size:14px}
+    .nav-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    @media(max-width:640px){.nav-links{display:none}}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+    .hero{display:flex;flex-direction:column;padding:116px 0 56px}
+    .hero .photo{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);
+      border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+      color:var(--muted);font-size:12px;text-align:center;margin-bottom:28px;overflow:hidden}
+    .hero .photo img{width:100%;height:100%;object-fit:cover}
+    .hero h1{font-size:clamp(34px,7vw,54px);line-height:1.12;letter-spacing:.2px;font-weight:700}
+    .hero .role{font-size:clamp(17px,3vw,21px);color:var(--accent);margin-top:14px;font-weight:600}
+    .hero .lede{font-size:17px;color:var(--muted);margin-top:18px;max-width:600px}
+    .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:11px 22px;border-radius:8px;font-size:14px;
+      font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,58,92,.25)}
+    .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .scroll-cue{margin-top:54px;font-size:13px;color:var(--muted);letter-spacing:1px}
+
+    section.block{position:relative;max-width:var(--maxw);margin:0 auto 22px;padding:44px 40px;
+      background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    @media(max-width:640px){section.block{padding:30px 22px;margin:0 14px 16px;border-radius:14px}}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;
+      text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
+    .eyebrow::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);
+      font-size:11px;letter-spacing:1px;color:#fff;background:var(--accent);padding:3px 8px;border-radius:6px}
+    .block h2{font-size:28px;font-weight:700;letter-spacing:0;margin-bottom:22px;
+      padding-bottom:14px;border-bottom:2px solid var(--accent-soft)}
+    .about p{font-size:17px;color:#3a434f}
+
+    .timeline{position:relative;padding-left:26px}
+    .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+      background:linear-gradient(to bottom,var(--accent),var(--accent-2) 55%,var(--line))}
+    .tl-item{position:relative;margin-bottom:30px}
+    .tl-item:last-child{margin-bottom:0}
+    .tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;
+      border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 3px var(--accent-soft)}
+    .tl-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+    .tl-role{font-weight:700;font-size:17px}
+    .tl-org{color:var(--accent)}
+    .tl-sub{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
+    .tl-date{font-size:13px;color:var(--muted);white-space:nowrap}
+    .tl-item ul{margin:10px 0 0 18px}
+    .tl-item li{margin-bottom:6px;color:#3a434f;font-size:15px}
+
+    /* EXPERIENCE entries (logo + company header + role/date) */
+    .xp,.tl-entry{position:relative;padding-left:28px}
+    .xp{margin-bottom:30px}
+    .xp:last-child{margin-bottom:0}
+    .tl-entry{margin-bottom:24px}
+    .tl-entry:last-child{margin-bottom:0}
+    .xp::before,.tl-entry::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;
+      background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 3px var(--accent-soft)}
+    .xp::after,.tl-entry::after{content:"";position:absolute;left:5.5px;top:25px;bottom:4px;width:2px;
+      background:linear-gradient(to bottom,var(--accent-2),var(--accent-soft))}
+    .xp-co-head{margin-bottom:9px}
+    .xp-logo{width:auto;max-width:200px;object-fit:contain;display:block}
+    .xp-name-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .xp-co-name{font-weight:700;font-size:17px;color:var(--accent)}
+    .xp-loc{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:var(--muted);white-space:nowrap}
+    .xp-co-desc{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:2px}
+    .xp-role{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:14px 0 0}
+    .xp-title{font-weight:700;font-size:15.5px}
+    .xp-date{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:var(--muted);white-space:nowrap}
+    .xp-bullets{margin:8px 0 0;padding-left:18px}
+    .xp-bullets li{margin-bottom:6px;color:#3a434f;font-size:15px}
+    @media(max-width:600px){.xp-role{flex-direction:column;gap:1px}}
+
+    /* PHOTO GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media(max-width:640px){.gallery{grid-template-columns:1fr}}
+    .shot{display:flex;flex-direction:column}
+    .shot .frame{aspect-ratio:4/3;border-radius:12px;background:var(--accent-soft);
+      display:flex;align-items:center;justify-content:center;color:#7d93ab;font-size:13px;
+      text-align:center;overflow:hidden;box-shadow:0 6px 18px rgba(20,40,70,.10)}
+    .shot .frame img{width:100%;height:100%;object-fit:cover;border-radius:12px;transition:transform .5s ease}
+    .shot:hover .frame img{transform:scale(1.05)}
+    .shot figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+    .cap-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;
+      letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--accent);
+      padding:3px 9px;border-radius:6px;margin-bottom:7px}
+    .cap-desc{display:block}
+
+    .subhead{font-size:17px;font-weight:700;color:var(--accent);margin-bottom:16px;
+      padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    @media(max-width:600px){.skills{grid-template-columns:1fr}}
+    .skill-cat h3{font-size:14px;letter-spacing:.5px;margin-bottom:10px;color:var(--accent)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:6px 12px;border-radius:20px}
+    .info-line{font-size:15px;color:#3a434f;margin-bottom:8px}
+    .info-line b{color:var(--accent)}
+    .deflist .row{display:grid;grid-template-columns:130px 1fr;gap:4px 22px;
+      padding:12px 0;border-bottom:1px solid var(--line)}
+    .deflist .row:first-child{padding-top:0}
+    .deflist .row:last-child{border-bottom:none}
+    .deflist .k{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:700;
+      letter-spacing:1px;text-transform:uppercase;color:var(--accent);padding-top:3px}
+    .deflist .v{font-size:15px;color:#3a434f}
+    @media(max-width:600px){.deflist .row{grid-template-columns:1fr;gap:2px;padding:10px 0}}
+
+    .contact-grid{display:flex;flex-wrap:wrap;gap:14px}
+    .contact-grid a{display:flex;align-items:center;gap:8px;padding:12px 18px;
+      border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+      font-size:15px;transition:border-color .2s}
+    .contact-grid a:hover{border-color:var(--accent);color:var(--accent)}
+    .contact-grid img{width:18px;height:18px;object-fit:contain;flex:0 0 auto}
+
+    footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+    .ph{background:#fff6d6;color:#8a6d00;padding:0 4px;border-radius:3px}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <span class="brand">Seokwon Lee</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Additional</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero wrap">
+    <div class="photo"><img src="profile.jpg" alt="Seokwon Lee"></div>
+    <h1>Seokwon Lee</h1>
+    <div class="role">Senior League Operations · Riot Games</div>
+    <p class="lede">
+      Global esports operations leader traveling the world to orchestrate apex tournaments
+      and drive cross-cultural alignment.
+    </p>
+    <div class="cta">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="Seokwon_Lee_Resume.pdf" class="btn btn-ghost" download>Download Resume (PDF)</a>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="block wrap about reveal">
+    <div class="eyebrow">About</div>
+    <h2>Who I Am</h2>
+    <p>
+      Driven by a lifelong passion for sports and gaming, I thrive at the intersection of
+      international league operations and cross-cultural collaboration. I truly love connecting
+      with diverse people across borders, exchanging fresh perspectives, and bringing world-class
+      events to life. Now, I am pursuing an MBA to expand my scope of work and strategic vision,
+      aspiring to build and shape high-level strategies for the global entertainment ecosystem.
+    </p>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="block wrap reveal">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've Worked</h2>
+    <!-- Logos: logo_riot.png / logo_abinbev.png in this folder; they appear automatically. -->
+    <div class="xp">
+      <div class="xp-co-head">
+        <img class="xp-logo" style="height:36px" src="logo_riot.png" alt="Riot Games" onerror="this.style.display='none'">
+      </div>
+      <div class="xp-name-row">
+        <span class="xp-co-name">Riot Games</span>
+        <span class="xp-loc">Seoul, Korea</span>
+      </div>
+      <div class="xp-co-desc">Global gaming and esports leader, publisher of League of Legends and VALORANT</div>
+      <div class="xp-role">
+        <span class="xp-title">Senior League Operations, Competitive Operations</span>
+        <span class="xp-date">Sep 2022 – Present</span>
+      </div>
+      <ul class="xp-bullets">
+        <li>Directed end-to-end onsite match operations for the APAC VALORANT League across 150+ matchdays as final decision-maker on all live issues; led 20+ external partners and coordinated broadcast, technology, and event teams across 10+ APAC countries.</li>
+        <li>Spearheaded VALORANT's premier global tournaments (Masters Tokyo/Bangkok, Champions Seoul) with LA HQ; managed a 6-member onsite team across player operations, scheduling, and competitive integrity, contributing to a record 9.13M peak viewers (5x YoY growth).</li>
+        <li>Pioneered Riot's first global evaluation framework for match operations — a structured metrics system tracking broadcast flow and viewership — scaled from APAC to global tournament retrospectives.</li>
+        <li>Restructured a $200K+ operational staffing scope within the $4M+ annual APAC VALORANT League contract; moved to a direct-contracting model and achieved a 10% cost reduction.</li>
+        <li>Launched the 'Homeground' match model in APAC, enabling pro teams to host regular-season matches beyond Riot-owned venues; led cross-functional teams to deliver a sold-out 12,000+ attendee event.</li>
+        <li>Promoted to Senior League Operations in April 2026 — top 5% performance rating across the APAC region.</li>
+      </ul>
+    </div>
+
+    <div class="xp">
+      <div class="xp-co-head">
+        <img class="xp-logo" style="height:24px" src="logo_abinbev.png" alt="Anheuser-Busch InBev" onerror="this.style.display='none'">
+      </div>
+      <div class="xp-name-row">
+        <span class="xp-co-name">Anheuser-Busch InBev</span>
+        <span class="xp-loc">Seoul, Korea</span>
+      </div>
+      <div class="xp-co-desc">World's largest brewer — Budweiser, Stella Artois, Corona</div>
+      <div class="xp-role">
+        <span class="xp-title">Manager, High-End On-Trade Marketing</span>
+        <span class="xp-date">Jan 2020 – Aug 2022</span>
+      </div>
+      <ul class="xp-bullets">
+        <li>Architected nationwide sales strategies for premium global beer brands, turning market-share and pricing data into targeted pricing and promotion; drove 126% incremental volume across 1,500+ accounts.</li>
+        <li>Spearheaded a COVID-19 Sales Impact Task Force, unlocking demand through niche outdoor channels (e.g., golf course franchises) and restructuring wholesaler incentives; drove 150% sales growth despite a severe industry downturn.</li>
+        <li>Optimized supply chain by aligning production with global sites in Belgium and China; cut product waste 50% and generated $1M+ annual savings, holding nationwide availability through disruptions like the Suez Canal blockage.</li>
+        <li>Launched the company's first online merchandise store as an in-house venture; drove $10K+ first-month sales via rapid A/B testing of Google/Facebook Ads and CTR optimization.</li>
+        <li>Selected as 1 of 6 from 2,500+ applicants for the Global Management Trainee program; gained cross-functional exposure to Sales, Marketing, and in-house venture, and pitched optimized promotion tools directly to C-level executives.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY (Riot / VALORANT tournament ops photos) =================
+       HOW TO ADD A PHOTO:
+       1) Put image files (e.g. valorant1.jpg) in this same 'dynamic' folder.
+       2) In a .frame below, replace the <span>…</span> with:  <img src="valorant1.jpg" alt="…">
+       3) Edit the figcaption text. Add or remove .shot blocks freely.
+  -->
+  <section id="gallery" class="block wrap reveal">
+    <div class="eyebrow">In Action</div>
+    <h2>On the Ground</h2>
+    <div class="gallery">
+      <figure class="shot">
+        <div class="frame"><img src="gallery1.jpg" alt="Orchestrating tournaments with international crews" loading="lazy"></div>
+        <figcaption><span class="cap-tag">Global Crew</span><span class="cap-desc">Executing tournaments through cross-border teamwork.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="gallery2.jpg" alt="Managing real-time decisions for live operations" loading="lazy"></div>
+        <figcaption><span class="cap-tag">Behind the scenes</span><span class="cap-desc">Managing real-time decisions for live operations.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame"><img src="gallery3.jpg" alt="Communicating with the global community on stage" loading="lazy"></div>
+        <figcaption><span class="cap-tag">Broadcast experience</span><span class="cap-desc">Communicating directly with the global community on stage.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="block wrap reveal">
+    <div class="eyebrow">Education</div>
+    <h2>My Academic Journey</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-top">
+          <div><span class="tl-role">Hanyang University</span></div>
+          <div class="tl-date">2014 – 2020 · Seoul</div>
+        </div>
+        <div class="tl-sub">B.A. in International Studies and Sports Industry (Double Major)</div>
+        <div class="deflist" style="margin-top:14px">
+          <div class="row"><div class="k">Awards</div><div class="v">Summa Cum Laude (2022); Academic Excellence Scholarships (2014, 2015, 2019)</div></div>
+          <div class="row"><div class="k">Internships</div><div class="v">U.S. House of Representatives, New York — Congressional Intern (2018); Gallup Korea — Research Analyst (2017)</div></div>
+          <div class="row"><div class="k">Leadership</div><div class="v">Head of Operations, Department Student Council (2015); Captain, Department Basketball Team (2015); Captain, League of Legends Esports Team (2018)</div></div>
+          <div class="row"><div class="k">Exchange</div><div class="v">University of Alcalá, Spain (2017)</div></div>
+          <div class="row"><div class="k">Volunteer</div><div class="v">Interpreter, Incheon Asian Games (2014); Interpreter, Seoul Dong-A Marathon (2017); Environmental Project Lead, Hanyang Social Volunteer Program (2019)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADDITIONAL ================= -->
+  <section id="skills" class="block wrap reveal">
+    <div class="eyebrow">Additional</div>
+    <h2>More About Me</h2>
+    <div class="deflist">
+      <div class="row"><div class="k">Military Service</div><div class="v">Auxiliary Police, Seoul Metropolitan Police Agency — provided security for national embassies including Spain, Italy, Thailand, Paraguay, and Egypt (2015–2017)</div></div>
+      <div class="row"><div class="k">Leadership</div><div class="v">Organizing Committee, Riot Games Internal VALORANT Tournament (2025)</div></div>
+      <div class="row"><div class="k">Interests</div><div class="v">Live sports spectating (soccer, baseball, basketball); hip-hop music enthusiast (released an original track on YouTube)</div></div>
+    </div>
+    <h2 style="margin-top:40px">My Toolkit</h2>
+    <div class="skills">
+      <div class="skill-cat">
+        <h3>Global Operations</h3>
+        <div class="tags">
+          <span class="tag">Live Esports Operations</span>
+          <span class="tag">Event Management</span>
+          <span class="tag">Vendor / RFP</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Strategy &amp; Analytics</h3>
+        <div class="tags">
+          <span class="tag">KPI Frameworks</span>
+          <span class="tag">Sales &amp; Pricing Analytics</span>
+          <span class="tag">Supply Chain</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Innovation &amp; Growth</h3>
+        <div class="tags">
+          <span class="tag">Business Modeling</span>
+          <span class="tag">Go-to-Market</span>
+          <span class="tag">In-House Ventures</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h3>Languages</h3>
+        <div class="tags">
+          <span class="tag">Korean (Native)</span>
+          <span class="tag">English (Fluent)</span>
+          <span class="tag">Spanish (A1)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="block wrap reveal">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's Connect</h2>
+    <div class="contact-grid">
+      <a href="https://wa.me/821091959860" target="_blank" rel="noopener"><img src="icon_whatsapp.png" alt="WhatsApp">WhatsApp +82 10-9195-9860</a>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=morpher410@gmail.com" target="_blank" rel="noopener"><img src="icon_email.png" alt="Email">morpher410@gmail.com</a>
+      <a href="https://www.linkedin.com/in/seokwon-lee-a23bb21b6" target="_blank" rel="noopener"><img src="icon_linkedin.png" alt="LinkedIn">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Seokwon Lee</footer>
+
+  <script>
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
